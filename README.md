@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="refspider_icono_limpio.png" alt="Logo de Refspider" width="128">
+  <img src="spiderhyperref_icono_limpio.png" alt="Logo de SpiderHyperref" width="128">
 </p>
 
-# Refspider
+# SpiderHyperref
 
 Añade enlaces clicables a las citas, figuras y tablas de un PDF académico.
 
-Selecciona el PDF, indica el formato de las citas (corchetes, paréntesis o superíndice) y las páginas de la bibliografía. Refspider crea una copia del documento con los enlaces: cada cita lleva a su entrada en la bibliografía, y cada mención de figura o tabla lleva a su leyenda.
+Selecciona el PDF, indica el formato de las citas (corchetes, paréntesis o superíndice) y las páginas de la bibliografía. SpiderHyperref crea una copia del documento con los enlaces: cada cita lleva a su entrada en la bibliografía, y cada mención de figura o tabla lleva a su leyenda.
 
 ## Descargar la app
 
 No hace falta instalar Python. Descarga la versión para tu sistema desde la última release:
 
-- **macOS:** [Refspider-macos.zip](https://github.com/DotStefano/Refspider/releases/latest/download/Refspider-macos.zip). La primera vez, haz clic derecho sobre la app y elige **Abrir**.
-- **Windows 11:** [Refspider-windows.zip](https://github.com/DotStefano/Refspider/releases/latest/download/Refspider-windows.zip). Si aparece SmartScreen, pulsa **Más información** y luego **Ejecutar de todas formas**.
-- **Linux:** [Refspider-linux.tar.gz](https://github.com/DotStefano/Refspider/releases/latest/download/Refspider-linux.tar.gz). Descomprime, dale permisos con `chmod +x Refspider` y ejecútalo.
+- **macOS:** [SpiderHyperref-macos.zip](https://github.com/DotStefano/SpiderHyperref/releases/latest/download/SpiderHyperref-macos.zip). La primera vez, haz clic derecho sobre la app y elige **Abrir**.
+- **Windows 11:** [SpiderHyperref-windows.zip](https://github.com/DotStefano/SpiderHyperref/releases/latest/download/SpiderHyperref-windows.zip). Si aparece SmartScreen, pulsa **Más información** y luego **Ejecutar de todas formas**.
+- **Linux:** [SpiderHyperref-linux.tar.gz](https://github.com/DotStefano/SpiderHyperref/releases/latest/download/SpiderHyperref-linux.tar.gz). Descomprime, dale permisos con `chmod +x SpiderHyperref` y ejecútalo.
 
 ## Uso
 
@@ -29,7 +29,7 @@ No hace falta instalar Python. Descarga la versión para tu sistema desde la úl
 
 ```bash
 pip install -r requirements.txt
-python3 refspider.py
+python3 spiderhyperref.py
 ```
 
 ## Opciones

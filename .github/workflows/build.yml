@@ -36,20 +36,20 @@ jobs:
       - name: Crear icono macOS (.icns)
         if: runner.os == 'macOS'
         run: |
-          mkdir -p Refspider.iconset
+          mkdir -p SpiderHyperref.iconset
           for s in 16 32 128 256 512; do
-            sips -z $s $s refspider_icono_limpio.png --out Refspider.iconset/icon_${s}x${s}.png
-            sips -z $((s*2)) $((s*2)) refspider_icono_limpio.png --out Refspider.iconset/icon_${s}x${s}@2x.png
+            sips -z $s $s spiderhyperref_icono_limpio.png --out SpiderHyperref.iconset/icon_${s}x${s}.png
+            sips -z $((s*2)) $((s*2)) spiderhyperref_icono_limpio.png --out SpiderHyperref.iconset/icon_${s}x${s}@2x.png
           done
-          iconutil -c icns Refspider.iconset -o Refspider.icns
+          iconutil -c icns SpiderHyperref.iconset -o SpiderHyperref.icns
 
       - name: Compilar en macOS
         if: runner.os == 'macOS'
         run: |
-          pyinstaller --noconfirm --windowed --onefile --name Refspider \
-            --icon Refspider.icns \
-            --add-data "refspider_icono_64.png:." refspider.py
-          cd dist && ditto -c -k --keepParent Refspider.app ../Refspider-macos.zip
+          pyinstaller --noconfirm --windowed --onefile --name SpiderHyperref \
+            --icon SpiderHyperref.icns \
+            --add-data "spiderhyperref_icono_64.png:." spiderhyperref.py
+          cd dist && ditto -c -k --keepParent SpiderHyperref.app ../SpiderHyperref-macos.zip
 
       # ---------- Windows: icono .ico y ejecutable .exe ----------
       - name: Crear icono Windows (.ico)
@@ -57,17 +57,17 @@ jobs:
         shell: python
         run: |
           from PIL import Image
-          Image.open("refspider_icono_limpio.png").save(
-              "Refspider.ico",
+          Image.open("spiderhyperref_icono_limpio.png").save(
+              "SpiderHyperref.ico",
               sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
       - name: Compilar en Windows
         if: runner.os == 'Windows'
         run: |
-          pyinstaller --noconfirm --windowed --onefile --name Refspider `
-            --icon Refspider.ico `
-            --add-data "refspider_icono_64.png;." refspider.py
-          Compress-Archive -Path dist\Refspider.exe -DestinationPath Refspider-windows.zip
+          pyinstaller --noconfirm --windowed --onefile --name SpiderHyperref `
+            --icon SpiderHyperref.ico `
+            --add-data "spiderhyperref_icono_64.png;." spiderhyperref.py
+          Compress-Archive -Path dist\SpiderHyperref.exe -DestinationPath SpiderHyperref-windows.zip
 
       # ---------- Linux: binario único ----------
       - name: Compilar en Linux
@@ -75,17 +75,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-tk
-          pyinstaller --noconfirm --onefile --name Refspider \
-            --add-data "refspider_icono_64.png:." refspider.py
-          tar -czf Refspider-linux.tar.gz -C dist Refspider
+          pyinstaller --noconfirm --onefile --name SpiderHyperref \
+            --add-data "spiderhyperref_icono_64.png:." spiderhyperref.py
+          tar -czf SpiderHyperref-linux.tar.gz -C dist SpiderHyperref
 
       - name: Guardar el resultado
         uses: actions/upload-artifact@v4
         with:
-          name: refspider-${{ runner.os }}
+          name: spiderhyperref-${{ runner.os }}
           path: |
-            Refspider-*.zip
-            Refspider-*.tar.gz
+            SpiderHyperref-*.zip
+            SpiderHyperref-*.tar.gz
           if-no-files-found: error
 
   publicar:

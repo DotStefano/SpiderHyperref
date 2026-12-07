@@ -361,7 +361,7 @@ FUENTE_SECC = ("Helvetica", 10, "bold")
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("Refspider")
+        root.title("SpiderHyperref")
         root.configure(bg=FONDO)
         root.resizable(False, False)
         self._estilos()
@@ -379,9 +379,9 @@ class App:
 
         cabecera = ttk.Frame(principal)
         cabecera.pack(anchor="w")
-        self._logo = tk.PhotoImage(file=str(recurso("refspider_icono_64.png")))
+        self._logo = tk.PhotoImage(file=str(recurso("spiderhyperref_icono_64.png")))
         ttk.Label(cabecera, image=self._logo).pack(side="left", padx=(0, 10))
-        ttk.Label(cabecera, text="Refspider", style="Titulo.TLabel").pack(side="left")
+        ttk.Label(cabecera, text="SpiderHyperref", style="Titulo.TLabel").pack(side="left")
         ttk.Label(principal, text="Turns citations, figures and tables into clickable links",
                   style="Sub.TLabel").pack(anchor="w", pady=(0, 16))
 
